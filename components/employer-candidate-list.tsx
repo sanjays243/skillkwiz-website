@@ -126,7 +126,7 @@ export default function EmployerCandidateList() {
   return (
     <div className="text-white">
       {/* Search Bar */}
-      <div className="bg-[#1a2b4a] rounded-full overflow-hidden mb-6">
+      <div className="bg-[#1a2b4a] rounded-2xl md:rounded-full overflow-hidden mb-6">
         <div className="grid grid-cols-1 md:grid-cols-4">
           <div className="flex items-center px-4 py-3 border-b md:border-b-0 md:border-r border-gray-600">
             <Search className="w-5 h-5 mr-2 text-gray-400 shrink-0" />

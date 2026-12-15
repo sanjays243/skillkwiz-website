@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import AboutVideoPlayer from "@/components/about-video-player";
 
 export default function AboutPage() {
   return (
@@ -197,23 +198,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Video Section - Actual video thumbnail & playback */}
+      {/* Video Section - Actual video thumbnail & functional play button */}
       <section className="w-full bg-white py-10">
         <div className="max-w-5xl mx-auto px-6">
-          <div className="relative rounded-xl overflow-hidden shadow-lg bg-black">
-            <video
-              className="w-full max-h-[520px] object-contain"
-              controls
-              playsInline
-              preload="metadata"
-            >
-              <source
-                src="/images/aboutpage/about_video.mp4#t=0.5"
-                type="video/mp4"
-              />
-              Your browser does not support the video tag.
-            </video>
-          </div>
+          <AboutVideoPlayer />
         </div>
       </section>
     </>

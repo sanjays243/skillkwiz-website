@@ -16,8 +16,8 @@ export default function SiteHeader() {
 
   return (
     <div className="w-full fixed top-0 left-0 z-50">
-      <nav className="flex flex-col w-full md:w-11/12 lg:w-4/5 xl:w-3/4 max-w-4xl mx-auto bg-[#335f92] text-white rounded-b-3xl shadow-md">
-        <div className="flex items-center justify-between md:justify-center px-4 md:px-6 py-2">
+      <nav className="relative flex flex-col w-full md:w-11/12 lg:w-4/5 xl:w-3/4 max-w-4xl mx-auto bg-[#335f92] text-white rounded-b-3xl shadow-md">
+        <div className="relative z-20 flex items-center justify-between md:justify-center px-4 md:px-6 py-2">
           {/* Mobile Logo */}
           <Link
             href="/"
@@ -115,7 +115,7 @@ export default function SiteHeader() {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden flex flex-col items-center py-4 bg-[#335f92] rounded-b-3xl absolute top-0 left-0 w-full pt-16 shadow-lg transition-all duration-300 ease-in-out">
+          <div className="md:hidden flex flex-col items-center py-4 bg-[#335f92] rounded-b-3xl absolute top-0 left-0 w-full pt-20 shadow-lg transition-all duration-300 ease-in-out z-10">
             <Link
               href="/"
               className="text-white relative group py-3 text-lg w-full text-center"

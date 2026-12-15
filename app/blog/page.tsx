@@ -86,6 +86,7 @@ export default function BlogPage() {
                     alt={post.title}
                     width={380}
                     height={240}
+                    priority={index === 0}
                     className="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
@@ -117,6 +118,7 @@ export default function BlogPage() {
                 alt="Tech skills"
                 width={580}
                 height={240}
+                priority
                 className="w-full h-full object-cover"
               />
             </div>
