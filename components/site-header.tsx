@@ -110,12 +110,6 @@ export default function SiteHeader() {
               <span>Blog</span>
               <span className="absolute left-0 bottom-0 w-full h-0.5 bg-gradient-to-r from-blue-600 to-yellow-400 transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
             </Link>
-            <Link
-              href="/services?mode=signup"
-              className="bg-[#f73e5d] hover:bg-[#e12e4d] text-white px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors shadow-sm shrink-0"
-            >
-              Sign Up
-            </Link>
           </div>
         </div>
 
@@ -153,13 +147,6 @@ export default function SiteHeader() {
             >
               <span>Blog</span>
               <span className="absolute left-1/4 right-1/4 bottom-0 w-1/2 h-0.5 bg-gradient-to-r from-blue-600 to-yellow-400 transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
-            </Link>
-            <Link
-              href="/services?mode=signup"
-              className="mt-2 bg-[#f73e5d] hover:bg-[#e12e4d] text-white px-6 py-2 rounded-full text-base font-medium transition-colors shadow-sm"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Sign Up
             </Link>
           </div>
         )}
