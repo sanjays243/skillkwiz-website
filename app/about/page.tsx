@@ -126,31 +126,31 @@ export default function AboutPage() {
             </div>
 
             <div className="w-full md:w-1/2 flex justify-center items-start gap-3 sm:gap-5 py-4">
-              <div className="w-28 sm:w-36 h-56 sm:h-72 rounded-2xl overflow-hidden shadow-lg animate-float">
+              <div className="relative w-28 sm:w-36 h-56 sm:h-72 rounded-2xl overflow-hidden shadow-lg animate-float">
                 <Image
                   src="/images/aboutpage/about_who_we_are-0.png"
                   alt="Team collaboration"
-                  height={288}
-                  width={144}
-                  className="w-full h-full object-cover"
+                  fill
+                  sizes="144px"
+                  className="object-cover"
                 />
               </div>
-              <div className="w-28 sm:w-36 h-64 sm:h-80 rounded-2xl overflow-hidden shadow-lg mt-8 animate-float-delay-1">
+              <div className="relative w-28 sm:w-36 h-64 sm:h-80 rounded-2xl overflow-hidden shadow-lg mt-8 animate-float-delay-1">
                 <Image
                   src="/images/aboutpage/about_who_we_are-1.png"
                   alt="Hands together teamwork"
-                  height={320}
-                  width={144}
-                  className="w-full h-full object-cover"
+                  fill
+                  sizes="144px"
+                  className="object-cover"
                 />
               </div>
-              <div className="w-28 sm:w-36 h-56 sm:h-72 rounded-2xl overflow-hidden shadow-lg animate-float-delay-2">
+              <div className="relative w-28 sm:w-36 h-56 sm:h-72 rounded-2xl overflow-hidden shadow-lg animate-float-delay-2">
                 <Image
                   src="/images/aboutpage/about_who_we_are-2.png"
                   alt="Team huddle"
-                  height={288}
-                  width={144}
-                  className="w-full h-full object-cover"
+                  fill
+                  sizes="144px"
+                  className="object-cover"
                 />
               </div>
             </div>

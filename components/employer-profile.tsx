@@ -11,6 +11,7 @@ export default function EmployerProfile() {
             alt="Profile"
             width={160}
             height={160}
+            priority
             className="w-full h-full object-cover"
           />
         </div>

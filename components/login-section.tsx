@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function LoginSection() {
   const [authMode, setAuthMode] = useState<"signin" | "signup">("signin");
@@ -13,21 +14,47 @@ export default function LoginSection() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+
+  const resetMessages = () => {
+    setErrorMessage(null);
+    setStatusMessage(null);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    resetMessages();
+
+    const trimmedEmail = email.trim();
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
+    if (!emailValid) {
+      setErrorMessage("Please enter a valid email address.");
+      return;
+    }
+
+    if (password.length < 6) {
+      setErrorMessage("Password must be at least 6 characters long.");
+      return;
+    }
+
     if (authMode === "signup") {
+      if (!fullName.trim()) {
+        setErrorMessage("Please enter your full name.");
+        return;
+      }
       if (password !== confirmPassword) {
-        setStatusMessage("Passwords do not match. Please check and try again.");
+        setErrorMessage("Passwords do not match. Please check and try again.");
         return;
       }
       setStatusMessage(
-        `Account created for ${fullName || email} (${accountType}). You can now sign in or visit Services to continue.`
+        `Account created for ${fullName.trim()} (${accountType}). Continue to Services to complete your profile.`
       );
     } else {
       setStatusMessage(
-        `Signed in as ${email || "user"}. Visit Services to schedule or manage assessments.`
+        `Signed in as ${trimmedEmail}. Visit Services to schedule or manage assessments.`
       );
     }
   };
@@ -37,15 +64,16 @@ export default function LoginSection() {
       <div className="max-w-5xl mx-auto px-6">
         <div className="bg-white rounded-xl overflow-hidden shadow-xl flex flex-col md:flex-row">
           {/* Left side - Light Workspace Image */}
-          <div className="w-full md:w-1/2 relative min-h-[320px] md:min-h-[460px] bg-[#f5f8fc]">
+          <div className="w-full md:w-1/2 relative min-h-[300px] md:min-h-[460px] bg-[#f5f8fc]">
             <Image
               src="/images/blogpage/1.png"
               alt="Collaborative skill assessment workspace"
               fill
+              sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-white/80 via-transparent to-white/20" />
-            <div className="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-sm rounded-lg p-4 shadow-sm">
+            <div className="absolute inset-0 bg-gradient-to-t from-white/85 via-transparent to-white/20" />
+            <div className="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-sm rounded-lg p-4 shadow-sm">
               <p className="text-[#00418d] font-bold text-lg">
                 SkillKwiz — Verified Skills, Simplified Hiring
               </p>
@@ -65,9 +93,9 @@ export default function LoginSection() {
                   type="button"
                   onClick={() => {
                     setAuthMode("signin");
-                    setStatusMessage(null);
+                    resetMessages();
                   }}
-                  className={`flex-1 py-2 text-sm font-semibold rounded-md transition-all ${
+                  className={`flex-1 py-2 text-sm font-semibold rounded-md transition-all cursor-pointer ${
                     authMode === "signin"
                       ? "bg-[#f73e5d] text-white shadow"
                       : "text-white/80 hover:text-white"
@@ -79,9 +107,9 @@ export default function LoginSection() {
                   type="button"
                   onClick={() => {
                     setAuthMode("signup");
-                    setStatusMessage(null);
+                    resetMessages();
                   }}
-                  className={`flex-1 py-2 text-sm font-semibold rounded-md transition-all ${
+                  className={`flex-1 py-2 text-sm font-semibold rounded-md transition-all cursor-pointer ${
                     authMode === "signup"
                       ? "bg-[#f73e5d] text-white shadow"
                       : "text-white/80 hover:text-white"
@@ -97,14 +125,14 @@ export default function LoginSection() {
                   : "Create your SkillKwiz Account"}
               </h2>
 
-              <form onSubmit={handleSubmit} className="space-y-3.5">
+              <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
                 {authMode === "signup" && (
                   <>
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={() => setAccountType("employee")}
-                        className={`py-2 px-3 rounded-md text-xs font-semibold transition-all ${
+                        className={`py-2 px-3 rounded-md text-xs font-semibold transition-all cursor-pointer ${
                           accountType === "employee"
                             ? "bg-[#00a8e8] text-white"
                             : "bg-white/15 text-white hover:bg-white/25"
@@ -115,7 +143,7 @@ export default function LoginSection() {
                       <button
                         type="button"
                         onClick={() => setAccountType("employer")}
-                        className={`py-2 px-3 rounded-md text-xs font-semibold transition-all ${
+                        className={`py-2 px-3 rounded-md text-xs font-semibold transition-all cursor-pointer ${
                           accountType === "employer"
                             ? "bg-[#00a8e8] text-white"
                             : "bg-white/15 text-white hover:bg-white/25"
@@ -148,27 +176,53 @@ export default function LoginSection() {
                   />
                 </div>
 
-                <div>
+                <div className="relative">
                   <input
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     placeholder="Password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    className="w-full bg-gray-100 text-gray-800 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-[#00a8e8]"
+                    className="w-full bg-gray-100 text-gray-800 p-3 pr-10 rounded-md focus:outline-none focus:ring-2 focus:ring-[#00a8e8]"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label="Toggle password visibility"
+                    className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-600 hover:text-gray-900 cursor-pointer"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="w-5 h-5" />
+                    ) : (
+                      <Eye className="w-5 h-5" />
+                    )}
+                  </button>
                 </div>
 
                 {authMode === "signup" && (
-                  <div>
+                  <div className="relative">
                     <input
-                      type="password"
+                      type={showConfirmPassword ? "text" : "password"}
                       placeholder="Confirm Password"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       required
-                      className="w-full bg-gray-100 text-gray-800 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-[#00a8e8]"
+                      className="w-full bg-gray-100 text-gray-800 p-3 pr-10 rounded-md focus:outline-none focus:ring-2 focus:ring-[#00a8e8]"
                     />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setShowConfirmPassword(!showConfirmPassword)
+                      }
+                      aria-label="Toggle confirm password visibility"
+                      className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-600 hover:text-gray-900 cursor-pointer"
+                    >
+                      {showConfirmPassword ? (
+                        <EyeOff className="w-5 h-5" />
+                      ) : (
+                        <Eye className="w-5 h-5" />
+                      )}
+                    </button>
                   </div>
                 )}
 
@@ -178,24 +232,42 @@ export default function LoginSection() {
                       <input type="checkbox" className="h-4 w-4 mr-2" />
                       Remember me
                     </label>
-                    <Link
-                      href="/services"
-                      className="text-white/90 hover:underline"
+                    <button
+                      type="button"
+                      onClick={() => {
+                        resetMessages();
+                        setStatusMessage(
+                          "Password reset instructions will be sent if your email is registered."
+                        );
+                      }}
+                      className="text-white/90 hover:underline cursor-pointer"
                     >
                       Forget Password?
-                    </Link>
+                    </button>
                   </div>
                 )}
 
                 <button
                   type="submit"
-                  className="w-full bg-[#f73e5d] text-white p-3 rounded-md font-medium hover:bg-opacity-90 transition-all"
+                  className="w-full bg-[#f73e5d] text-white p-3 rounded-md font-medium hover:bg-opacity-90 transition-all cursor-pointer"
                 >
                   {authMode === "signin" ? "Sign In" : "Sign Up"}
                 </button>
 
+                {errorMessage && (
+                  <div
+                    role="alert"
+                    className="bg-red-500/20 border border-red-300 text-red-100 text-xs rounded-md p-3"
+                  >
+                    {errorMessage}
+                  </div>
+                )}
+
                 {statusMessage && (
-                  <div className="bg-white/15 border border-white/30 text-white text-xs rounded-md p-3">
+                  <div
+                    role="status"
+                    className="bg-emerald-500/20 border border-emerald-300/60 text-white text-xs rounded-md p-3"
+                  >
                     {statusMessage}{" "}
                     <Link
                       href={
@@ -218,9 +290,9 @@ export default function LoginSection() {
                         type="button"
                         onClick={() => {
                           setAuthMode("signup");
-                          setStatusMessage(null);
+                          resetMessages();
                         }}
-                        className="text-[#f6c648] font-semibold hover:underline"
+                        className="text-[#f6c648] font-semibold hover:underline cursor-pointer"
                       >
                         Sign Up
                       </button>
@@ -232,9 +304,9 @@ export default function LoginSection() {
                         type="button"
                         onClick={() => {
                           setAuthMode("signin");
-                          setStatusMessage(null);
+                          resetMessages();
                         }}
-                        className="text-[#f6c648] font-semibold hover:underline"
+                        className="text-[#f6c648] font-semibold hover:underline cursor-pointer"
                       >
                         Sign In
                       </button>
@@ -249,13 +321,14 @@ export default function LoginSection() {
                   <div className="flex justify-center space-x-4">
                     <button
                       type="button"
-                      onClick={() =>
+                      onClick={() => {
+                        resetMessages();
                         setStatusMessage(
                           "Google authentication selected. Continue in Services."
-                        )
-                      }
+                        );
+                      }}
                       aria-label="Continue with Google"
-                      className="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:scale-105 transition-transform"
+                      className="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:scale-105 transition-transform cursor-pointer"
                     >
                       <svg
                         width="20"
@@ -276,13 +349,14 @@ export default function LoginSection() {
                     </button>
                     <button
                       type="button"
-                      onClick={() =>
+                      onClick={() => {
+                        resetMessages();
                         setStatusMessage(
                           "Apple authentication selected. Continue in Services."
-                        )
-                      }
+                        );
+                      }}
                       aria-label="Continue with Apple"
-                      className="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:scale-105 transition-transform"
+                      className="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:scale-105 transition-transform cursor-pointer"
                     >
                       <svg
                         width="20"

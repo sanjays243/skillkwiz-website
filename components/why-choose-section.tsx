@@ -54,9 +54,9 @@ export default function WhyChooseSection() {
         </p>
 
         {/* Cards container */}
-        <div className="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-4 mb-10 relative md:h-[380px]">
+        <div className="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-4 mb-10 relative md:min-h-[380px]">
           {/* Skill Library Card - Tilted Left */}
-          <div className="bg-white rounded-xl p-6 text-black max-w-xs w-full md:w-64 md:h-[340px] md:-rotate-12 md:-mr-4 hover:rotate-0 hover:-translate-y-3 hover:scale-105 hover:z-30 transition-all duration-300 shadow-lg z-10">
+          <div className="bg-white rounded-xl p-5 lg:p-6 text-black max-w-xs w-full md:w-56 lg:w-64 md:min-h-[340px] md:-rotate-6 lg:-rotate-12 md:-mr-3 lg:-mr-4 hover:rotate-0 hover:-translate-y-3 hover:scale-105 hover:z-30 transition-all duration-300 shadow-lg z-10">
             <div className="flex justify-center mb-4">
               <div className="w-16 h-16 bg-[#c3dfff] rounded-full flex items-center justify-center overflow-hidden">
                 <img
@@ -77,7 +77,7 @@ export default function WhyChooseSection() {
           </div>
 
           {/* Secure Testing Card - Center */}
-          <div className="bg-white rounded-xl p-6 text-black max-w-xs w-full md:w-68 md:h-[355px] z-20 hover:-translate-y-3 hover:scale-105 hover:z-30 transition-all duration-300 shadow-xl">
+          <div className="bg-white rounded-xl p-5 lg:p-6 text-black max-w-xs w-full md:w-64 lg:w-72 md:min-h-[355px] z-20 hover:-translate-y-3 hover:scale-105 hover:z-30 transition-all duration-300 shadow-xl">
             <div className="flex justify-center mb-4">
               <div className="w-16 h-16 bg-[#c3dfff] rounded-full flex items-center justify-center overflow-hidden">
                 <img
@@ -100,7 +100,7 @@ export default function WhyChooseSection() {
           </div>
 
           {/* Flexible Pricing Card - Tilted Right */}
-          <div className="bg-white rounded-xl p-6 text-black max-w-xs w-full md:w-64 md:h-[340px] md:rotate-12 md:-ml-4 hover:rotate-0 hover:-translate-y-3 hover:scale-105 hover:z-30 transition-all duration-300 shadow-lg z-10">
+          <div className="bg-white rounded-xl p-5 lg:p-6 text-black max-w-xs w-full md:w-56 lg:w-64 md:min-h-[340px] md:rotate-6 lg:rotate-12 md:-ml-3 lg:-ml-4 hover:rotate-0 hover:-translate-y-3 hover:scale-105 hover:z-30 transition-all duration-300 shadow-lg z-10">
             <div className="flex justify-center mb-4">
               <div className="w-16 h-16 bg-[#c3dfff] rounded-full flex items-center justify-center overflow-hidden">
                 <img
